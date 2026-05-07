@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Moderation - IntelliForum{% endblock %}
+{% block body_attrs %}data-page="admin"{% endblock %}
+{% block content %}
+<section class="rounded border border-zinc-200 bg-white p-5 shadow-sm">
+  <h1 class="text-2xl font-bold">Moderation Dashboard</h1>
+  <p class="mt-1 text-sm text-zinc-600">Flagged questions, duplicates, toxic comments, spam, and low-quality answers.</p>
+</section>
+<section id="admin-results" class="mt-5 grid gap-5 lg:grid-cols-2"></section>
+{% endblock %}

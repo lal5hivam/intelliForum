@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Register - IntelliForum{% endblock %}
+{% block body_attrs %}data-page="register"{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-md rounded border border-zinc-200 bg-white p-6 shadow-sm">
+  <h1 class="text-2xl font-bold">Create account</h1>
+  <form id="register-form" class="mt-5 grid gap-4">
+    <label class="grid gap-1 text-sm font-medium">Username
+      <input name="username" class="rounded border border-zinc-300 px-3 py-2" required minlength="3">
+    </label>
+    <label class="grid gap-1 text-sm font-medium">Email
+      <input name="email" type="email" class="rounded border border-zinc-300 px-3 py-2" required>
+    </label>
+    <label class="grid gap-1 text-sm font-medium">Password
+      <input name="password" type="password" class="rounded border border-zinc-300 px-3 py-2" required minlength="6">
+    </label>
+    <label class="grid gap-1 text-sm font-medium">Confirm password
+      <input name="confirm_password" type="password" class="rounded border border-zinc-300 px-3 py-2" required minlength="6">
+    </label>
+    <label class="grid gap-1 text-sm font-medium">Interests
+      <input name="interests" class="rounded border border-zinc-300 px-3 py-2" placeholder="Machine Learning, Flask, Finance">
+    </label>
+    <button class="rounded bg-orange-600 px-4 py-2 font-semibold text-white hover:bg-orange-700">Register</button>
+  </form>
+</section>
+{% endblock %}
