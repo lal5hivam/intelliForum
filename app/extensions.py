@@ -1,3 +1,5 @@
+import certifi
+
 from flask_bcrypt import Bcrypt
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
@@ -23,7 +25,7 @@ class Mongo:
                 raise RuntimeError("mongomock is required for mongomock:// URIs")
             self.client = mongomock.MongoClient()
         else:
-            self.client = MongoClient(uri, serverSelectionTimeoutMS=3000)
+            self.client = MongoClient(uri, serverSelectionTimeoutMS=3000, tlsCAFile=certifi.where())
         self.db = self.client[app.config["MONGO_DB_NAME"]]
 
     def __getattr__(self, name):

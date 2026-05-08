@@ -1,6 +1,7 @@
 import logging
 
 from flask import Flask, jsonify
+from pymongo.errors import PyMongoError, ServerSelectionTimeoutError
 from werkzeug.exceptions import HTTPException
 
 from .config import Config
@@ -82,6 +83,16 @@ def register_error_handlers(app):
     @app.errorhandler(ValueError)
     def _value_error(exc):
         return jsonify({"ok": False, "error": str(exc)}), 400
+
+    @app.errorhandler(ServerSelectionTimeoutError)
+    def _database_timeout(exc):
+        app.logger.exception("MongoDB connection failed")
+        return jsonify({"ok": False, "error": "Database connection failed. Check MONGO_URI, MongoDB Atlas network access, and TLS/network settings."}), 503
+
+    @app.errorhandler(PyMongoError)
+    def _database_error(exc):
+        app.logger.exception("MongoDB operation failed")
+        return jsonify({"ok": False, "error": "Database operation failed"}), 503
 
     @app.errorhandler(Exception)
     def _unexpected_error(exc):
