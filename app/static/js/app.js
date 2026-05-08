@@ -20,16 +20,38 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "admin") initAdmin();
 });
 
-async function api(path, options = {}) {
+async function api(path, options = {}, _retry = true) {
   const headers = options.headers || {};
   if (!(options.body instanceof FormData)) headers["Content-Type"] = "application/json";
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
   const response = await fetch(path, { ...options, headers });
   const payload = await response.json().catch(() => ({}));
+  if (response.status === 401 && _retry && state.refreshToken) {
+    const refreshed = await tryRefreshToken();
+    if (refreshed) return api(path, options, false);
+    logout();
+    return;
+  }
   if (!response.ok || payload.ok === false) {
     throw new Error(payload.error || "Request failed");
   }
   return payload.data;
+}
+
+async function tryRefreshToken() {
+  try {
+    const response = await fetch("/api/auth/refresh", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${state.refreshToken}` },
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.data?.access_token) return false;
+    state.token = payload.data.access_token;
+    localStorage.setItem("if_access_token", state.token);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function renderNav() {
