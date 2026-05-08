@@ -26,8 +26,16 @@ def create_app(config_object=None):
     jwt.init_app(app)
     cors.init_app(
         app,
-        resources={r"/api/*": {"origins": app.config.get("CORS_ORIGINS", "*")}},
-        supports_credentials=True,
+        resources={
+            r"/api/*": {
+                "origins": app.config.get("CORS_ORIGINS"),
+                "methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+                "allow_headers": ["Content-Type", "Authorization"],
+                "expose_headers": ["Content-Type"],
+            }
+        },
+        supports_credentials=app.config.get("CORS_SUPPORTS_CREDENTIALS", True),
+        vary_header=True,
     )
     limiter.init_app(app)
 

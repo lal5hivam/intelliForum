@@ -91,6 +91,19 @@ Then update:
 SECRET_KEY
 JWT_SECRET_KEY
 MONGO_URI
+CORS_ORIGINS
+```
+
+For local Flask pages, this is enough:
+
+```text
+CORS_ORIGINS=http://127.0.0.1:5000,http://localhost:5000
+```
+
+For deployment, set it to the exact public frontend/app URL, for example:
+
+```text
+CORS_ORIGINS=https://your-intelliforum-app.onrender.com
 ```
 
 ### Step 6: Create indexes
